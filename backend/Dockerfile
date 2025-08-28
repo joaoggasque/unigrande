@@ -2,7 +2,7 @@
 FROM python:3.11.2-slim
 
 # Crie um usuário não-root (se já não existir)
-RUN useradd -m elisrenan
+RUN useradd -m John
 
 # Set working directory
 WORKDIR /usr/src/app
@@ -34,10 +34,9 @@ COPY ./entrypoint.sh .
 RUN chmod +x /usr/src/app/entrypoint.sh
 
 # Altere o dono do diretório para o novo usuário
-RUN chown -R elisrenan:elisrenan /usr/src/app
+RUN chown -R John:John /usr/src/app
 
 # Defina o usuário no Dockerfile para a execução da aplicação
-USER elisrenan
-
+USER John
 # Run entrypoint.sh
 ENTRYPOINT ["/usr/src/app/entrypoint.sh"]
